@@ -1,0 +1,136 @@
+
+<!-- templates/index.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>StockDash — Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="/static/styles.css">
+  <style>
+    
+    .topbar {
+    position: relative;
+    z-index: 2000;
+    }
+    .searchWrap {
+      position: relative;
+      z-index: 1000;
+    }
+    .suggestions {
+      position: absolute;
+      z-index: 1000;
+      background-color: white;
+      width: 100%;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    .chartWrap {
+    position: relative;
+    z-index: 1;
+  }
+    .news-modal {
+      z-index: 3000;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand"><div class="nav-logo">STK</div><span class="nav-title">StockDash</span></div>
+      <div class="nav-links">
+        <a href="/" class="nav-link active">Dashboard</a>
+        <a href="/compare" class="nav-link">Compare</a>
+        <a href="/predict" class="nav-link">Predictor</a>
+        <a href="/ai"class="nav-link">AI Assistant</a>
+
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <section class="hero">
+      <h1 class="hero-title">Stock Dashboard</h1>
+      <p class="hero-subtitle">Real-time market data, technical indicators & news feed</p>
+    </section>
+
+    <div class="topbar">
+      <div class="searchWrap card">
+        <input id="search" class="search" placeholder="Search company (e.g., google, amazon) — press Enter" autocomplete="off" />
+        <div id="suggestions" class="suggestions"></div>
+      </div>
+
+      <div class="controls">
+        <select id="period" title="Period">
+          <option value="1mo">1 Month</option>
+          <option value="3mo">3 Months</option>
+          <option value="6mo">6 Months</option>
+          <option value="1y" selected>1 Year</option>
+          <option value="2y">2 Years</option>
+        </select>
+        <select id="interval" title="Interval">
+          <option value="1d" selected>Daily</option>
+          <option value="1wk">Weekly</option>
+        </select>
+
+        
+
+        <button id="btnFetch" class="primary">Fetch Data</button>
+      </div>
+    </div>
+
+    <main>
+      <div class="main-content">
+        <div class="card main-card">
+          <div class="kpis">
+            <div class="kpi"><div class="kpi-label">Ticker</div><div id="k_ticker" class="kpi-value">—</div></div>
+            <div class="kpi"><div class="kpi-label">Last Close</div><div id="k_close" class="kpi-value">—</div></div>
+            <div class="kpi"><div class="kpi-label">Predicted</div><div id="k_pred" class="kpi-value">—</div></div>
+            <div class="kpi"><div class="kpi-label">Confidence</div><div id="k_conf" class="kpi-value">—</div></div>
+          </div>
+
+          <div class="chartWrap">
+            <canvas id="priceChart"></canvas>
+          </div>
+
+          <div class="indicatorsGrid">
+            <div class="card indicator-card">
+              <div class="indicatorHeader"><strong>RSI (14)</strong><div id="rsiVal" class="indicator-value">—</div></div>
+              <canvas id="rsiChart" class="smallChart"></canvas>
+            </div>
+            <div class="card indicator-card">
+              <div class="indicatorHeader"><strong>MACD</strong><div id="macdVal" class="indicator-value">—</div></div>
+              <canvas id="macdChart" class="smallChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="side">
+        <div class="card">
+          <div class="card-header"><strong>News Feed</strong></div>
+          <div id="newsFeed" class="newsFeed">
+            <div class="placeholder">Search a ticker and click Fetch to load news here.</div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer>Demo — data via yfinance / NewsAPI. Not investment advice.</footer>
+  </div>
+
+  <div id="newsModal" class="news-modal hidden">
+    <div class="news-modal-content">
+      <button id="newsModalClose" class="closeModal">✕</button>
+      <h3 id="modalTitle"></h3>
+      <div id="modalSource" class="modal-source"></div>
+      <div id="modalDesc" class="modal-desc"></div>
+      <div style="margin-top:12px"><a id="modalUrl" href="#" target="_blank">Open original article</a></div>
+    </div>
+  </div>
+
+  <script src="/static/main.js"></script>
+  <script src="/static/compare.js"></script>
+</body>
+</html>

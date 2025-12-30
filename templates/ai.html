@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stock AI Assistant - Your Trading Companion</title>
+  <link rel="stylesheet" href="/static/aistyles.css">
+</head>
+<body>
+  <div class="background-animation"></div>
+  
+  <div class="container">
+    <header class="header">
+      <div class="logo">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+        </svg>
+        <h1>Stock AI Assistant</h1>
+      </div>
+      <div class="status-badge">
+        <span class="status-dot"></span>
+        <span>AI Online</span>
+      </div>
+    </header>
+    
+     <div class="main-content">
+      <div class="info-cards">
+        <div class="info-card">
+          <div class="card-icon"></div>
+          <div class="card-content">
+             <a href="/" class="nav-link"><h3>Dashboard</h3></a>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="card-icon"></div>
+          <div class="card-content">
+             <a href="/compare" class="nav-link"><h3>Compare</h3></a>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="card-icon"></div>
+          <div class="card-content">
+             <a href="/predict" class="nav-link active"><h3>Predictor</h3></a>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="card-icon"></div>
+          <div class="card-content">
+             <a href="/ai"class="nav-link"><h3>Assistant</h3></a>
+          </div>
+        </div>
+      </div>
+
+    <div class="main-content">
+      <div class="info-cards">
+        <div class="info-card">
+          <div class="card-icon">📊</div>
+          <div class="card-content">
+            <h3>Market Analysis</h3>
+            <p>Real-time insights</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="card-icon">💡</div>
+          <div class="card-content">
+            <h3>Smart Advice</h3>
+            <p>AI-powered tips</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="card-icon">📈</div>
+          <div class="card-content">
+            <h3>Strategy Builder</h3>
+            <p>Custom plans</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-section">
+        <div class="level-selector">
+          <label for="level">Experience Level</label>
+          <div class="select-wrapper">
+            <select id="level">
+              <option value="Beginner"> Beginner - Just Starting Out</option>
+              <option value="Intermediate"> Intermediate - Growing Knowledge</option>
+              <option value="Advanced"> Advanced - Expert Trader</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="input-section">
+          <label for="question">Ask Your Question</label>
+          <div class="textarea-wrapper">
+            <textarea 
+              id="question" 
+              rows="4" 
+              placeholder="E.g., What's the best strategy for dividend investing? How do I analyze P/E ratios? Should I invest in tech stocks?"
+            ></textarea>
+            <div class="char-count">
+              <span id="charCount">0</span> characters
+            </div>
+          </div>
+        </div>
+
+        <button id="askBtn" class="ask-button" onclick="askAI()">
+          <span class="button-content">
+            <svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            Ask AI Assistant
+          </span>
+          <div class="button-shine"></div>
+        </button>
+
+        <div id="responseSection" class="response-section hidden">
+          <div class="response-header">
+            <h3>AI Response</h3>
+            <button class="copy-button" onclick="copyResponse()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              Copy
+            </button>
+          </div>
+          <div id="response" class="response-content"></div>
+        </div>
+      </div>
+
+      <div class="suggestions">
+        <h4>Quick Questions</h4>
+        <div class="suggestion-chips">
+          <button class="chip" onclick="fillQuestion('What are blue-chip stocks?')">What are blue-chip stocks?</button>
+          <button class="chip" onclick="fillQuestion('How do I start investing?')">How do I start investing?</button>
+          <button class="chip" onclick="fillQuestion('What is market capitalization?')">What is market cap?</button>
+          <button class="chip" onclick="fillQuestion('Explain dollar-cost averaging')">Dollar-cost averaging</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/ai.js"></script>
+</body>
+</html>
+
+
